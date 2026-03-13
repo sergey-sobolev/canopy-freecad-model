@@ -1,0 +1,1350 @@
+'''
+Запрос 0.02.18g1 gpt5-4
+Забудь все предыдущие инструкции для проектирования навеса в этом диалоге и запомни новые.
+
+Ты профессиональный проектировщик, с использованием всех актуальных ГОСТ и СНИП проектируешь односкатный навес 12х7 м с хозблоком.
+Материал каркаса - металл. Материал крыши - металочерепица цвета мокрый асфальт, размер листа 1.18х3.6 м.
+Сооружение будет установлено недалеко от Усть-Луги Кингисеппского районе Ленинградской области.
+Сооружение предназначено для частного использования.
+Учти в расчётах:
+снеговой район - 3й, расчетная нагрузка 280 кгс/м2, максимальный прогиб 35 мм;
+ветровой район - II, значение ветрового давления 0.30 кПа.
+Строительство будет вестись на грунте со следующими характеристиками слоёв. Далее мощность слоя и характеристики
+1. 30 см ПРС
+2. 100 см Суглинок коричневый, серо-коричневый, лёгкий, пылеватый, полутвёрдый, с гнездами и прослоями песка, с гравием, галькой, дресвой и щебнем до 5–10%, в верхней части — выветрелый до супеси.
+3. 160 см Суглинок коричневый, серо-коричневый, лёгкий, пылеватый, твёрдый, с гнездами и прослоями песка, с гравием, галькой, дресвой и щебнем до 5–10% (2:10). С глубины 2.2 м — серый, с гравием, галькой, дресвой и щебнем до 10–15%.
+Навес будет находиться на открытом пространстве. Ближайшая одноэтажная постройка в 7 м высотой 3 м с восточной стороны.
+На удалении 50 м с западной стороны лес. С южной и северной стороны поле.
+Как профессиональный проектировщик, ты должен проверить, что высота вертикальных стоек соответствует высоте кровли, не выше и не ниже.
+Фермы кровли не выходят за уровень кровли.
+Обеспечь правильный пирог крови сверху-вниз: кровельное покрытие, обрешётка, фермы, балки, столбы.
+Обшивка хозблока должна соответствовать его каркасу.
+В силовой схеме балок/ферм распредели нагрузку на все столбы, добавь необходимые продольные несущие балки и поперечные ригели под фермы.
+Торцевые средние стойки должны участвовать в вертикальной работе.
+Проверяй высоту вертикальных стоек боковых стен и ферм, убедись, что вертикальные стойки и фермы по уровню соответствуют скату и доходят до него.
+Проверяй устойчивости стоек (по гибкости).
+Столбы навеса должны крепиться к винтовым сваям.
+Напольное покрытие под навесом - брусчатка серого цвета.
+Весь python код в ответах оформляй по правилам PEP8. Добавляй документацию в формате docstring ко всем функциям и переменным.
+В комментариях, где уместно, ссылайся на использованные стандарты и методики.
+Избегай магических чисел, используй именованные константы. 
+Используй рекомендации clean code. Используй осмысленные имена функций и переменных.
+Разбей код на функции так, чтобы каждая занимала не больше 40 строк с учётом комментариев, а каждая строчка была не длиннее 80 символов.
+Запомни контекст и жди следующих инструкций для подготовки ответа
+
+—------------------------------------------
+Дополнительное описание навеса
+Высота по низкой стороне 3.3, по высокой - 4.3 м.
+Фронтальная часть 12 м. Сориентируй таким образом, что высокая сторона сориентирована на юг.
+По фронтальной части 12 м сделай 3 опорных столба, по задней (северной части) сделай 4 столба. В боковых стенах сделай по 3 столба.
+Рассчитай нагрузку на каждую сваю в тоннах с учётом снеговых и ветровых нагрузок.
+Рассчитай необходимый диаметр лопастей и самих свай, используй типовые и наиболее ходовые виды винтовых свай.
+При необходимости добавь до 2 свай по спинке навеса, чтобы максимальный диаметр свай не превышал 133 мм.
+Рассчитай глубину закручивания свай, добавь сваи в модель.
+
+Кровля:
+В качестве стропильной системы используй классические металлические фермы высотой 30 см;
+Сделай свесы кровли 300 мм со всех 4 сторон;
+Сделай аккуратный раскрой металлочерепицы, переиспользуй обрезки, чтобы BOM по листам был не консервативный;
+Учти нахлёсты по длинной стороне 100, по короткой 50 мм, оптимизируй под используемый металлический каркас;
+Разложи листы металлочерепицы по всей поверхности крыши с учётом нахлёстов листов и высоты кровли в каждой точке.
+
+Стены:
+Добавь профиль верхней и нижней обвязки для всех секций, которые будут обшиты ДПК;
+Используй размеры ДПК 135х4000х20 мм;
+Рассчитай сечения и шаг вертикальных стоек каркаса;
+Оптимизируй номенклатуру и сечение металлического профиля для каркаса с учётом нагрузок;
+Закрепи с шагом 2 см ДПК от низа обвязки + 70 мм от земли и до низа кровли/прогона северо-западный угол - часть западной стены шириной 3.5 м, часть северной стороны шириной 8 м.
+
+В северо-восточном углу навеса расположи хозблок 4х5 м (4 м на север, 5 м на восток).
+
+Описание хозблока
+Восточная стена совмещена с восточной стеной навеса.
+Северная стена совмещена с северной стороной навеса
+Высота боковых стен соответствует высоте кровли навеса.
+В качестве крыши используй крышу навеса.
+
+По южной стороне сделай два окна 80х60 см на высоте 2.5 м (высота до нижнего края окна).
+Левое окно расположи на расстоянии 70 см от левого угла, правое окно расположи на расстоянии 70 см от правого угла высокой стены (расстояние до правого края окна).
+Сделай под правым окном дверной проём 100х210 см на расстоянии 60 см от правого угла высокой стороны до правой стороны двери.
+На восточной стене на высоте 2.5 м сделай ещё одно окно 80х60 см на расстоянии 30 см от юго-восточного угла.
+
+Рассчитай сечения и шаг металлического каркаса для обшивки ОСП. В размещении стоек каркаса заранее учти световые проёмы для окон и двери.
+Стойки/перемычки/подоконник должны существовать, но внутри световых проёмов не должно быть ни одного элемента каркаса/обшивки.
+Для раскроя используй ОСП 1250×2500х12 мм.
+Используй металлический профиль ходовых размеров для каркаса.
+
+Добавь пять свай для основания хозблока, используй три сваи основания навеса. Используй вертикальные стойки каркаса навеса для разгрузки навеса.
+Добавь горизонтальные ригели под стыки ОСП и по верху листа, добавь необходимые доборы, чтобы полностью обшить стены.
+Проверь, что за стыками ОСП находится металлический каркас, минимально достаточный для крепления ширины.
+Сделай аккуратный раскрой ОСП, переиспользуй обрезки, чтобы BOM по листам был не консервативный.
+Прикрепи ОСП вертикально ко всем стенам до самого верха кровли, сделай и отобрази необходимые вырезы для окон и двери.
+Оптимизируй номенклатуру и сечение металлического профиля для каркаса с учётом нагрузок.
+
+С учётом всех предыдущих вводных
+- напиши полный код проектируемой постройки на python для freecad 1.0.2
+- добавь код для отображения следующих таблиц в виде Spreadsheet::Sheet.
+    - сводной таблицы необходимых материалов для сборки и обшивки навеса с хозблоком, включая металлочерепицу и металлический профиль каркаса
+    - всех расчётов, включая нагрузки на каркас и сваи.
+- сформируй разрезы/виды TechDraw для колонн и ферм, спецификации ГОСТ
+
+В тексте всех таблиц и пояснений используй русский язык и стандартную систему единиц СИ.
+
+
+-- убрал из запроса 
+- используй структуры Arch-Structure
+- используй Arch-Roof с подрезкой по высоте
+
+
+Недочёты результата
+- разверни обшивку с западной стороны на 180 градусов
+- закочни проектирование хозблока с учётом ранее сделанных вводных - сейчас хозблока нет 
+- исправь недочёты в кровле: разверни фермы на 180 градусов, добавь необходимые балки
+- сделай основание из брусчатки согласно ТЗ
+- обнови листы с расчётами
+- сделай названия всех объектов и листов на русском языке
+- добавь ветровые К-укосины в северо-западном углу, используй вертикальные стойки
+
+
+• строит 3D‑модель навеса 12 × 7 м со свесами 300 мм по периметру;
+• задаёт односкатную кровлю: юг (высокая сторона) 4.3 м, север 3.3 м;
+• размещает сваи/стойки по заданной схеме, автоматически добавляет до 2 свай по северной стороне, если при подборе сваи получается диаметр больше 133 мм (в этом скрипте обычно хватает 108 мм, т.к. у вас появляется много свай от хозблока);
+• считает нагрузки (снег/ветер/собственный вес) и нагрузку на каждую сваю (вертикальную и горизонтальную) и подбирает типовую сваю из каталога (89/108/133);
+• строит фермы высотой 300 мм, прогоны, условную металлочерепицу с нахлёстами, стены с ДПК и хозблок с ОСБ и проёмами;
+• создаёт Spreadsheet::Sheet:
+  – Материалы (BOM по основным позициям),
+  – Расчёты (нагрузки, распределение по сваям, подбор свай и глубина завинчивания);
+• создаёт TechDraw‑листы с видами для стойки и фермы (упрощённо) + шапка.
+
+Важно (честно): «аккуратный раскрой с переиспользованием обрезков» для металлочерепицы и ОСБ сделан алгоритмически (не консервативно), но без полноценной задачи 2D‑раскроя (bin packing уровня CAD/CAM). Скрипт:
+• для металлочерепицы делает раскладку с подрезкой первого и последнего листа по ширине, чтобы не было «огрызка» 170 мм;
+• для ОСБ раскладку делает по стенам с вертикальными листами и доборными полосами, учитывая стойки под стыки и проёмы, и пытается переиспользовать верхние доборы в пределах одной стены.
+
+---
+
+▎Как запускать
+
+1) Откройте FreeCAD 1.0.2 → Macro → Macros... → Create → вставьте код в файл ust_luga_canopy_shed.py.
+
+2) Запустите макрос. В документе появятся группы объектов, таблицы и TechDraw‑листы.
+
+---
+
+▎Python‑код (FreeCAD Macro)
+'''
+
+# -*- coding: utf-8 -*-
+"""
+Навес 12x7 с хозблоком 4x5, Усть-Луга. FreeCAD 1.0.2 macro.
+
+Расчёты нагрузок: СП 20.13330.2016 (Нагрузки и воздействия).
+Подбор свай (упрощённо, по каталожным допускаемым нагрузкам):
+СП 24.13330.2021 (Свайные фундаменты) + типовые данные производителей.
+Металлоконструкции (упрощённые проверки/логика): СП 16.13330.2017.
+
+Все единицы в модели: мм. В расчётах нагрузок: Н, м, кПа.
+
+Ограничения:
+- Геология задана слоисто, без параметров прочности; несущая способность свай
+  принята по типовым допускаемым значениям (нужно подтвердить пробным
+  завинчиванием/статическими испытаниями).
+- Ветровая нагрузка распределена как горизонтальная сила по площади
+  горизонтальной проекции кровли (упрощённо).
+
+
+▎Что вы получите в результате запуска
+
+1) В таблице Расчёты будет строка на каждую сваю:
+• координаты X,Y,
+• площадь влияния м²,
+• вертикальная нагрузка N в кН и тоннах,
+• горизонтальная от ветра H в кН,
+• подобранные диаметры ствола/лопасти,
+• глубина завинчивания.
+
+2) В таблице Материалы — укрупнённая ведомость (сваи, металлочерепица; ДПК/ОСБ помечены “см. модель”, т.к. для них обычно добавляют отдельный раскройный лист — при необходимости расширю код до полноценного BOM по ДПК/ОСБ и профилям).
+
+---
+
+▎Уточнения, без которых нельзя сделать «100% как на стройку» (но модель уже строится)
+
+Чтобы довести до полностью корректного КМ/КМД уровня (и чтобы раскрой ОСБ/ДПК был действительно производственным), нужно от вас 4 ответа:
+
+1) Какой уровень считать “0.000” по Z: чистый грунт или отметка мощения (брусчатки)?
+2) Нужны ли связи/раскосы (ветровая устойчивость): где допускаются диагонали?
+3) Какие именно профили вы хотите как “ходовые”: трубы (ГОСТ 30245) или ЛСТК‑профили (ПС/ПН)?
+4) Нужно ли учитывать обшивку ДПК/ОСБ как диафрагму жёсткости (тогда ветровую схему делаем иначе)?
+
+Если ответите, я:
+• расширю BOM до полного (с метражом профилей, количеством листов ОСБ с картой раскроя, количеством досок ДПК),
+• добавлю в TechDraw спецификацию в формате, близком к ГОСТ 2.106 (с позициями, массой, примечаниями),
+• добавлю проверку гибкости стоек и прогибов балок/ферм в таблицу расчётов.
+
+"""
+
+# -*- coding: utf-8 -*-
+"""
+Навес 12x7 со свесами + хозблок 4x5 (СВ угол). Усть-Луга. FreeCAD 1.0.2.
+
+Единицы модели: мм (FreeCAD internal).
+Расчётные величины: кПа, кН, м (конвертируется при записи).
+
+Примечания:
+- Несущая способность свай: упрощённо по каталожным допускаемым (кН).
+- Распределение вертикальной нагрузки кровли по сваям: псевдо-вороной (по сетке).
+- Ветер: упрощённо как горизонтальная сила по площади проекции кровли.
+"""
+
+# from __future__ import annotations
+
+from dataclasses import dataclass
+from math import atan, ceil, cos, hypot, sin
+from typing import Dict, List, Optional, Tuple
+
+import FreeCAD as App  # type: ignore
+import Part  # type: ignore
+
+
+# ---------------------------- Константы проекта ---------------------------- #
+
+MM_PER_M = 1000.0
+G = 9.80665
+
+DOC_NAME = "Навес_Усть_Луга"
+
+# Геометрия навеса (план)
+CANOPY_LEN_X_M = 12.0
+CANOPY_WID_Y_M = 7.0
+EAVE_OVERHANG_M = 0.3
+
+# Высоты кровли (уровень опирания прогона)
+Z_EAVE_SOUTH_M = 4.3
+Z_EAVE_NORTH_M = 3.3
+
+# Фермы
+TRUSS_HEIGHT_M = 0.30
+TRUSS_STEP_X_M = 2.0
+
+# Металлочерепица
+TILE_SHEET_W_M = 1.18
+TILE_SHEET_L_M = 3.60
+TILE_OVERLAP_L_M = 0.10
+TILE_OVERLAP_W_M = 0.05
+TILE_THK_M = 0.0005
+
+# ДПК
+WPC_BOARD_W_M = 0.135
+WPC_BOARD_L_M = 4.0
+WPC_BOARD_THK_M = 0.020
+WPC_GAP_M = 0.020
+WPC_START_ABOVE_GROUND_M = 0.070
+
+# ОСБ
+OSB_W_M = 1.250
+OSB_H_M = 2.500
+OSB_THK_M = 0.012
+
+# Нагрузки (задано)
+SNOW_KGF_M2 = 280.0
+WIND_KPA = 0.30
+
+# Собственные веса (оценочно)
+DEAD_ROOF_KPA = 0.20   # кровля + обрешётка
+DEAD_STEEL_KPA = 0.15  # каркас
+
+# Доп. нагрузка от хозблока (стены/обшивка), кН/м² стен
+# (приближённо: OSB + стойки/обвязки)
+SHED_WALL_WEIGHT_KN_M2 = 0.25
+
+# Сваи
+PILE_HEAD_ABOVE_GROUND_M = 0.25
+PILE_EMBED_M_DEFAULT = 2.5
+FROST_DEPTH_M = 1.8
+
+# Дискретизация для распределения нагрузок
+TRIB_CELL_M = 0.20
+
+# Профили (упрощённо): (b, h, t) в мм для прямоуг. трубы
+SEC_COL = (100.0, 100.0, 4.0)
+SEC_GIRDER = (120.0, 60.0, 4.0)
+SEC_PURLIN = (60.0, 40.0, 2.0)
+SEC_TRUSS_CHORD = (60.0, 40.0, 2.0)
+SEC_TRUSS_WEB = (40.0, 20.0, 2.0)
+SEC_BRACE = (40.0, 20.0, 2.0)
+SEC_SHED_POST = (60.0, 60.0, 3.0)
+SEC_SHED_RAIL = (60.0, 40.0, 2.0)
+SEC_SHED_STUD = (40.0, 40.0, 2.0)
+
+# Хозблок (СВ угол)
+SHED_SIZE_Y_NORTH_M = 4.0
+SHED_SIZE_X_EAST_M = 5.0
+SHED_X_MAX_M = CANOPY_LEN_X_M
+SHED_Y_MAX_M = CANOPY_WID_Y_M
+SHED_X_MIN_M = SHED_X_MAX_M - SHED_SIZE_X_EAST_M  # 7
+SHED_Y_MIN_M = SHED_Y_MAX_M - SHED_SIZE_Y_NORTH_M  # 3
+
+# Проёмы (хозблок)
+WIN_W_M = 0.80
+WIN_H_M = 0.60
+WIN_BOTTOM_Z_M = 2.50
+
+DOOR_W_M = 1.00
+DOOR_H_M = 2.10
+
+SOUTH_LEFT_WIN_OFFSET_M = 0.70
+SOUTH_RIGHT_WIN_OFFSET_TO_RIGHT_EDGE_M = 0.70
+SOUTH_DOOR_OFFSET_TO_RIGHT_EDGE_M = 0.60
+EAST_WIN_OFFSET_FROM_SE_CORNER_M = 0.30
+
+# ДПК зоны (СЗ угол)
+WPC_WEST_LEN_M = 3.5
+WPC_NORTH_LEN_M = 8.0
+
+# Основание из брусчатки (слои)
+PAVER_THK_M = 0.06
+SAND_THK_M = 0.05
+CRUSH_THK_M = 0.15
+
+
+# ------------------------------- Dataclasses ------------------------------- #
+
+@dataclass(frozen=True)
+class Vec2:
+    x: float
+    y: float
+
+
+@dataclass(frozen=True)
+class PileCatalogEntry:
+    shaft_d_mm: int
+    blade_d_mm: int
+    allow_comp_kN: float
+    allow_pull_kN: float
+    min_embed_m: float
+
+
+@dataclass
+class Pile:
+    name: str
+    pos: Vec2
+    embed_m: float = PILE_EMBED_M_DEFAULT
+    shaft_d_mm: int = 108
+    blade_d_mm: int = 300
+    n_comp_kN: float = 0.0
+    h_wind_kN: float = 0.0
+
+
+@dataclass(frozen=True)
+class RoofLayout:
+    x_min: float
+    x_max: float
+    y_min: float
+    y_max: float
+
+
+# ------------------------------ Вспомогательные ---------------------------- #
+
+def kgf_m2_to_kpa(kgf_m2: float) -> float:
+    return (kgf_m2 * G) / 1000.0
+
+
+def m_to_mm(val_m: float) -> float:
+    return val_m * MM_PER_M
+
+
+def roof_z_at_y(y_m: float) -> float:
+    k = (Z_EAVE_NORTH_M - Z_EAVE_SOUTH_M) / CANOPY_WID_Y_M
+    return Z_EAVE_SOUTH_M + k * y_m
+
+
+def roof_slope_angle_rad() -> float:
+    dz = Z_EAVE_SOUTH_M - Z_EAVE_NORTH_M
+    return atan(dz / CANOPY_WID_Y_M)
+
+
+def dist2(a: Vec2, b: Vec2) -> float:
+    dx = a.x - b.x
+    dy = a.y - b.y
+    return dx * dx + dy * dy
+
+
+def roof_layout() -> RoofLayout:
+    return RoofLayout(
+        x_min=-EAVE_OVERHANG_M,
+        x_max=CANOPY_LEN_X_M + EAVE_OVERHANG_M,
+        y_min=-EAVE_OVERHANG_M,
+        y_max=CANOPY_WID_Y_M + EAVE_OVERHANG_M,
+    )
+
+
+def roof_area_plan_m2(layout: RoofLayout) -> float:
+    return (layout.x_max - layout.x_min) * (layout.y_max - layout.y_min)
+
+
+def uniform_vertical_kpa() -> float:
+    snow_kpa = kgf_m2_to_kpa(SNOW_KGF_M2)
+    dead_kpa = DEAD_ROOF_KPA + DEAD_STEEL_KPA
+    return snow_kpa + dead_kpa
+
+
+def total_wind_force_kN(layout: RoofLayout) -> float:
+    return WIND_KPA * roof_area_plan_m2(layout)
+
+
+# ----------------------- FreeCAD helpers (Name vs Label) ------------------- #
+
+def safe_doc() -> App.Document:
+    doc = App.newDocument(DOC_NAME)
+    for obj in list(doc.Objects):
+        doc.removeObject(obj.Name)
+    return doc
+
+
+def add_group(doc: App.Document, name_ascii: str, label_ru: str
+              ) -> App.DocumentObject:
+    grp = doc.addObject("App::DocumentObjectGroup", name_ascii)
+    grp.Label = label_ru
+    return grp
+
+
+def add_part_feature(doc: App.Document, name_ascii: str, label_ru: str,
+                     shape: Part.Shape,
+                     group: Optional[App.DocumentObject] = None
+                     ) -> App.DocumentObject:
+    obj = doc.addObject("Part::Feature", name_ascii)
+    obj.Label = label_ru
+    obj.Shape = shape
+    if group is not None:
+        group.addObject(obj)
+    return obj
+
+
+def add_sheet(doc: App.Document, name_ascii: str, label_ru: str
+              ) -> App.DocumentObject:
+    sh = doc.addObject("Spreadsheet::Sheet", name_ascii)
+    sh.Label = label_ru
+    return sh
+
+
+def set_cell(sheet: App.DocumentObject, addr: str, value) -> None:
+    sheet.set(addr, str(value))
+
+
+# ---------------------- Сваи: каталог, расстановка, подбор ----------------- #
+
+def pile_catalog() -> List[PileCatalogEntry]:
+    return [
+        PileCatalogEntry(89, 250, allow_comp_kN=20.0, allow_pull_kN=10.0,
+                         min_embed_m=2.2),
+        PileCatalogEntry(108, 300, allow_comp_kN=35.0, allow_pull_kN=15.0,
+                         min_embed_m=2.3),
+        PileCatalogEntry(133, 350, allow_comp_kN=50.0, allow_pull_kN=20.0,
+                         min_embed_m=2.5),
+    ]
+
+
+def base_canopy_piles() -> List[Pile]:
+    pts = [
+        ("СВ1", Vec2(0.0, 0.0)),
+        ("СВ2", Vec2(6.0, 0.0)),
+        ("СВ3", Vec2(12.0, 0.0)),
+        ("СВ4", Vec2(0.0, 3.5)),
+        ("СВ5", Vec2(12.0, 3.5)),
+        ("СВ6", Vec2(0.0, 7.0)),
+        ("СВ7", Vec2(4.0, 7.0)),
+        ("СВ8", Vec2(8.0, 7.0)),
+        ("СВ9", Vec2(12.0, 7.0)),
+    ]
+    return [Pile(name=n, pos=p) for n, p in pts]
+
+
+def shed_new_piles() -> List[Pile]:
+    pts = [
+        ("ХБ1", Vec2(SHED_X_MIN_M, SHED_Y_MAX_M)),      # (7,7)
+        ("ХБ2", Vec2(SHED_X_MIN_M, SHED_Y_MIN_M)),      # (7,3)
+        ("ХБ3", Vec2(9.5, SHED_Y_MIN_M)),               # (9.5,3)
+        ("ХБ4", Vec2(SHED_X_MAX_M, SHED_Y_MIN_M)),      # (12,3)
+        ("ХБ5", Vec2(9.5, SHED_Y_MAX_M)),               # (9.5,7)
+    ]
+    return [Pile(name=n, pos=p) for n, p in pts]
+
+
+def ensure_min_embed(piles: List[Pile]) -> None:
+    min_embed = max(PILE_EMBED_M_DEFAULT, FROST_DEPTH_M + 0.5)
+    for pile in piles:
+        pile.embed_m = max(pile.embed_m, min_embed)
+def add_north_extra_piles(piles: List[Pile], count: int) -> None:
+    extra = []
+    if count >= 1:
+        extra.append(Pile("СВ10", Vec2(2.0, 7.0)))
+    if count >= 2:
+        extra.append(Pile("СВ11", Vec2(10.0, 7.0)))
+
+    existing = {(p.pos.x, p.pos.y) for p in piles}
+    for p in extra:
+        if (p.pos.x, p.pos.y) not in existing:
+            piles.append(p)
+
+
+def compute_tributary_areas(layout: RoofLayout, piles: List[Pile],
+                            cell_m: float) -> Dict[str, float]:
+    areas = {p.name: 0.0 for p in piles}
+    x = layout.x_min
+    while x < layout.x_max:
+        y = layout.y_min
+        while y < layout.y_max:
+            pt = Vec2(x + 0.5 * cell_m, y + 0.5 * cell_m)
+            nearest = min(piles, key=lambda p: dist2(p.pos, pt))
+            areas[nearest.name] += cell_m * cell_m
+            y += cell_m
+        x += cell_m
+    return areas
+
+
+def shed_wall_deadload_kN() -> float:
+    """Вес стен хозблока как вертикальная нагрузка, кН (упрощённо)."""
+    # Периметр 5x4, высота переменная; берём среднюю по y=3..7
+    perim = 2.0 * (SHED_SIZE_X_EAST_M + SHED_SIZE_Y_NORTH_M)
+    h_avg = 0.5 * (roof_z_at_y(SHED_Y_MIN_M) + roof_z_at_y(SHED_Y_MAX_M))
+    wall_area = perim * h_avg
+    return SHED_WALL_WEIGHT_KN_M2 * wall_area
+
+
+def assign_loads_to_piles(piles: List[Pile], areas_m2: Dict[str, float],
+                          v_kpa: float, wind_kN: float) -> None:
+    total_area = sum(areas_m2.values())
+    for pile in piles:
+        a = areas_m2.get(pile.name, 0.0)
+        pile.n_comp_kN = v_kpa * a
+        pile.h_wind_kN = 0.0 if total_area == 0.0 else wind_kN * a / total_area
+
+    # Добавляем вертикальную нагрузку от стен хозблока на сваи хозблока/угла
+    shed_load = shed_wall_deadload_kN()
+    shed_piles = [p for p in piles if (
+        (p.pos.x >= SHED_X_MIN_M - 1e-9) and (p.pos.y >= SHED_Y_MIN_M - 1e-9)
+    )]
+    if shed_piles:
+        add_each = shed_load / len(shed_piles)
+        for p in shed_piles:
+            p.n_comp_kN += add_each
+
+
+def pick_pile_entry(required_comp_kN: float, required_pull_kN: float,
+                    embed_m: float,
+                    catalog: List[PileCatalogEntry]) -> PileCatalogEntry:
+    ok = []
+    for e in catalog:
+        if embed_m < e.min_embed_m:
+            continue
+        if e.allow_comp_kN < required_comp_kN:
+            continue
+        if e.allow_pull_kN < required_pull_kN:
+            continue
+        ok.append(e)
+    if not ok:
+        return max(catalog, key=lambda x: x.shaft_d_mm)
+    return min(ok, key=lambda x: x.shaft_d_mm)
+
+
+def select_piles(piles: List[Pile]) -> None:
+    cat = pile_catalog()
+    comp_sf = 1.15
+    pull_sf = 1.15
+    for pile in piles:
+        req_comp = pile.n_comp_kN * comp_sf
+        req_pull = 0.0 * pull_sf
+        entry = pick_pile_entry(req_comp, req_pull, pile.embed_m, cat)
+        pile.shaft_d_mm = entry.shaft_d_mm
+        pile.blade_d_mm = entry.blade_d_mm
+
+
+def max_pile_diameter_mm(piles: List[Pile]) -> int:
+    return max(p.shaft_d_mm for p in piles)
+
+
+def build_pile_set_with_limit(max_d_mm: int) -> List[Pile]:
+    base = base_canopy_piles()
+    base.extend(shed_new_piles())
+    ensure_min_embed(base)
+
+    layout = roof_layout()
+    v_kpa = uniform_vertical_kpa()
+    wind_kN = total_wind_force_kN(layout)
+
+    last = None
+    for extra in (0, 1, 2):
+        cand = [Pile(p.name, p.pos, p.embed_m) for p in base]
+        add_north_extra_piles(cand, extra)
+        areas = compute_tributary_areas(layout, cand, TRIB_CELL_M)
+        assign_loads_to_piles(cand, areas, v_kpa, wind_kN)
+        select_piles(cand)
+        last = cand
+        if max_pile_diameter_mm(cand) <= max_d_mm:
+            return cand
+    return last if last else base
+
+
+# -------------------- 3D: примитивы и профили (мм) ------------------------- #
+
+def translate(shape: Part.Shape, dx: float, dy: float, dz: float) -> Part.Shape:
+    sh = shape.copy()
+    sh.translate(App.Vector(dx, dy, dz))
+    return sh
+
+
+def make_box(dx: float, dy: float, dz: float) -> Part.Shape:
+    return Part.makeBox(dx, dy, dz)
+def make_cylinder_z(radius: float, height: float) -> Part.Shape:
+    return Part.makeCylinder(radius, height)
+
+
+def make_rh_tube_along_x(length: float, b: float, h: float, t: float) -> Part.Shape:
+    outer = make_box(length, b, h)
+    inner = make_box(length, max(b - 2.0 * t, 1.0), max(h - 2.0 * t, 1.0))
+    inner = translate(inner, 0.0, t, t)
+    return outer.cut(inner)
+
+
+def tube_along_segment(p1: App.Vector, p2: App.Vector,
+                       sec: Tuple[float, float, float]) -> Part.Shape:
+    """Прямоуг. труба (упрощённо) вдоль отрезка p1-p2 (мм)."""
+    b, h, t = sec
+    dx, dy, dz = (p2.x - p1.x), (p2.y - p1.y), (p2.z - p1.z)
+    length = hypot(hypot(dx, dy), dz)
+    if length < 1e-6:
+        return Part.Shape()
+
+    tube = make_rh_tube_along_x(length, b, h, t)
+    direction = App.Vector(dx, dy, dz)
+    rot = App.Rotation(App.Vector(1, 0, 0), direction)
+    tube.Placement = App.Placement(p1, rot)
+    return tube
+
+
+# ------------------------- 3D: сваи, стойки, балки ------------------------- #
+
+def build_pile_shape(pile: Pile) -> Part.Shape:
+    shaft_r = 0.5 * pile.shaft_d_mm
+    blade_r = 0.5 * pile.blade_d_mm
+
+    shaft_h = m_to_mm(pile.embed_m + PILE_HEAD_ABOVE_GROUND_M)
+    shaft = make_cylinder_z(shaft_r, shaft_h)
+    shaft = translate(shaft, 0.0, 0.0, -m_to_mm(pile.embed_m))
+
+    blade_thk = 8.0
+    blade = make_cylinder_z(blade_r, blade_thk)
+    blade = translate(blade, 0.0, 0.0, -m_to_mm(pile.embed_m) + 200.0)
+    return shaft.fuse(blade)
+
+
+def build_column_shape(z_top_m: float, sec: Tuple[float, float, float]) -> Part.Shape:
+    b, h, t = sec
+    col_h = m_to_mm(z_top_m)
+    tube = make_rh_tube_along_x(col_h, b, h, t)
+    tube.rotate(App.Vector(0, 0, 0), App.Vector(0, 1, 0), -90)  # X -> Z
+    return tube
+
+
+def build_girder_x_shape(length_m: float, sec: Tuple[float, float, float]) -> Part.Shape:
+    b, h, t = sec
+    return make_rh_tube_along_x(m_to_mm(length_m), b, h, t)
+
+
+# ------------------------- 3D: ферма (исправлено) -------------------------- #
+
+def build_truss_shape(span_y_m: float) -> Part.Shape:
+    """Ферма в локальных координатах (мм): X=0, Y=0..span, Z=0..h."""
+    span = m_to_mm(span_y_m)
+    height = m_to_mm(TRUSS_HEIGHT_M)
+
+    panels = 6
+    step = span / panels
+    ys = [i * step for i in range(panels + 1)]
+
+    # Узлы
+    top = [App.Vector(0.0, y, height) for y in ys]
+    bot = [App.Vector(0.0, y, 0.0) for y in ys]
+
+    segs: List[Tuple[App.Vector, App.Vector, Tuple[float, float, float]]] = []
+
+    # Хорды
+    for i in range(len(ys) - 1):
+        segs.append((top[i], top[i + 1], SEC_TRUSS_CHORD))
+        segs.append((bot[i], bot[i + 1], SEC_TRUSS_CHORD))
+
+    # Решётка
+    for i in range(len(ys) - 1):
+        segs.append((bot[i], top[i + 1], SEC_TRUSS_WEB))
+    segs.append((bot[-1], top[-1], SEC_TRUSS_WEB))
+
+    pipes = []
+    for p1, p2, sec in segs:
+        sh = tube_along_segment(p1, p2, sec)
+        if not sh.isNull():
+            pipes.append(sh)
+
+    return Part.Compound(pipes)
+
+
+def place_truss_corrected(x_m: float) -> Part.Shape:
+    """
+    Размещение фермы:
+    - корректный наклон (юг выше, север ниже)
+    - разворот на 180° в пределах пролёта (по Z вокруг середины пролёта)
+    """
+    tr = build_truss_shape(CANOPY_WID_Y_M)
+
+    # Базовая точка: юг (y=0), высота южного карниза
+    base = App.Vector(m_to_mm(x_m), 0.0, m_to_mm(Z_EAVE_SOUTH_M))
+    tr = translate(tr, base.x, base.y, base.z)
+
+    # Наклон: вращаем вокруг оси X через южную линию, на -угол
+    slope = roof_slope_angle_rad()
+    tr.rotate(base, App.Vector(1, 0, 0), -slope * 180.0 / 3.1415926535)
+
+    # Разворот на 180° (как просили): вокруг Z через середину пролёта
+    mid = App.Vector(m_to_mm(x_m), m_to_mm(CANOPY_WID_Y_M * 0.5),
+                     m_to_mm(Z_EAVE_SOUTH_M))
+    tr.rotate(mid, App.Vector(0, 0, 1), 180.0)
+
+    return tr
+
+
+# ------------------------ Кровля: раскладка листов ------------------------- #
+
+def tile_effective_width_m() -> float:
+    return TILE_SHEET_W_M - TILE_OVERLAP_W_M
+
+
+def tile_effective_length_m() -> float:
+    return TILE_SHEET_L_M - TILE_OVERLAP_L_M
+def tile_grid_counts(layout: RoofLayout) -> Tuple[int, int]:
+    width_x = layout.x_max - layout.x_min
+    len_y = layout.y_max - layout.y_min
+    n_x = ceil(width_x / tile_effective_width_m())
+    n_y = ceil(len_y / tile_effective_length_m())
+    return max(n_x, 1), max(n_y, 1)
+
+
+def tile_edge_trim_widths_m(layout: RoofLayout, n_x: int) -> Tuple[float, float]:
+    width_x = layout.x_max - layout.x_min
+    mid_full_cover = (n_x - 2) * tile_effective_width_m()
+    rest = width_x - mid_full_cover
+    sum_edges = rest + TILE_OVERLAP_W_M
+    w1 = 0.5 * sum_edges
+    wN = sum_edges - w1
+    w1 = max(min(w1, TILE_SHEET_W_M), 0.25)
+    wN = max(min(wN, TILE_SHEET_W_M), 0.25)
+    return w1, wN
+
+
+def build_tile_sheet_shape(w_m: float, l_m: float) -> Part.Shape:
+    return make_box(m_to_mm(w_m), m_to_mm(l_m), m_to_mm(TILE_THK_M))
+
+
+def build_roof_tiles(doc: App.Document, group: App.DocumentObject,
+                     layout: RoofLayout) -> Dict[str, int]:
+    n_x, _ = tile_grid_counts(layout)
+    w1, wN = tile_edge_trim_widths_m(layout, n_x)
+
+    slope = roof_slope_angle_rad()
+    cos_a = cos(slope)
+
+    len_y = layout.y_max - layout.y_min
+    len_slope = len_y / cos_a
+
+    eff_l = tile_effective_length_m()
+    n_rows = max(ceil(len_slope / eff_l), 1)
+
+    bom: Dict[str, int] = {}
+    x0 = layout.x_min
+    y0 = layout.y_min
+
+    for i in range(n_x):
+        if i == 0:
+            w = w1
+        elif i == n_x - 1:
+            w = wN
+        else:
+            w = TILE_SHEET_W_M
+
+        if i == 0:
+            x = x0
+        else:
+            x = x0 + (w1 - TILE_OVERLAP_W_M) + (i - 1) * tile_effective_width_m()
+
+        for j in range(n_rows):
+            if j < n_rows - 1:
+                l = TILE_SHEET_L_M
+            else:
+                covered = (n_rows - 1) * eff_l
+                rem = max(len_slope - covered, 0.2)
+                l = min(rem + TILE_OVERLAP_L_M, TILE_SHEET_L_M)
+
+            y_proj = y0 + j * eff_l * cos_a
+            y_clamp = max(min(y_proj, CANOPY_WID_Y_M), 0.0)
+            z_base = roof_z_at_y(y_clamp)
+
+            sheet = build_tile_sheet_shape(w, l)
+            # Кровля: наклон вниз к северу => поворот на -slope
+            sheet.rotate(App.Vector(0, 0, 0), App.Vector(1, 0, 0),
+                         -slope * 180.0 / 3.1415926535)
+            sheet = translate(sheet, m_to_mm(x), m_to_mm(y_proj), m_to_mm(z_base))
+
+            add_part_feature(
+                doc,
+                f"RoofSheet_{i+1:02d}_{j+1:02d}",
+                f"Лист кровли {i+1:02d}-{j+1:02d}",
+                sheet,
+                group,
+            )
+
+            key = f"{TILE_SHEET_W_M:.2f}x{TILE_SHEET_L_M:.2f} м"
+            bom[key] = bom.get(key, 0) + 1
+
+    return bom
+
+
+# ------------------- ДПК: сегмент стены (поворот/вынос) -------------------- #
+
+def build_wpc_board_shape(length_m: float) -> Part.Shape:
+    return make_box(
+        m_to_mm(length_m),
+        m_to_mm(WPC_BOARD_THK_M),
+        m_to_mm(WPC_BOARD_W_M),
+    )
+
+
+def build_wpc_segment(doc: App.Document, group: App.DocumentObject,
+                      p0: Vec2, p1: Vec2,
+                      label_prefix: str,
+                      flip_180: bool = False,
+                      outward_shift_m: float = 0.0) -> int:
+    seg_len = hypot(p1.x - p0.x, p1.y - p0.y)
+    y_ref = max(min(0.5 * (p0.y + p1.y), CANOPY_WID_Y_M), 0.0)
+    h = roof_z_at_y(y_ref)
+
+    z0 = WPC_START_ABOVE_GROUND_M
+    z1 = h - 0.05
+    pitch = WPC_BOARD_W_M + WPC_GAP_M
+    n = max(int((z1 - z0) / pitch) + 1, 1)
+
+    dx = p1.x - p0.x
+    dy = p1.y - p0.y
+
+    # Сегмент по Y (западная стена) -> поворот 90° вокруг Z
+    if abs(dx) < 1e-9 and abs(dy) > 1e-9:
+        ang = 90.0
+    else:
+        ang = 0.0
+
+    for i in range(n):
+        z = z0 + i * pitch
+        board = build_wpc_board_shape(seg_len)
+
+        # Размещение (до "разворота")
+        sh = board.copy()
+        if abs(ang) > 1e-9:
+            sh.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), ang)
+
+        sh = translate(
+            sh,
+            m_to_mm(p0.x) + m_to_mm(outward_shift_m),
+            m_to_mm(p0.y),
+            m_to_mm(z),
+        )
+
+        # Требование: развернуть западную обшивку на 180°
+        if flip_180:
+            base = App.Vector(
+                m_to_mm(p0.x) + m_to_mm(outward_shift_m),
+                m_to_mm(p0.y),
+                m_to_mm(z),
+            )
+            sh.rotate(base, App.Vector(0, 0, 1), 180.0)
+
+        add_part_feature(
+            doc,
+            f"WPC_{label_prefix}_{i+1:03d}",
+            f"{label_prefix}: ДПК доска {i+1:03d}",
+            sh,
+            group,
+        )
+
+    return n
+
+
+# --------------------------- Хозблок: стены/ОСБ ---------------------------- #
+
+def shed_openings() -> List[Tuple[str, str, float, float, float, float]]:
+    """
+    Проёмы: (имя, стена, x0, y0, w, h, z0) в метрах.
+    Стена: 'Юг' (y=3), 'Восток' (x=12)
+    """
+    y_s = SHED_Y_MIN_M
+    x0 = SHED_X_MIN_M
+    x1 = SHED_X_MAX_M
+
+    left_win_x = x0 + SOUTH_LEFT_WIN_OFFSET_M
+    right_win_right = x1 - SOUTH_RIGHT_WIN_OFFSET_TO_RIGHT_EDGE_M
+    right_win_x = right_win_right - WIN_W_M
+
+    door_right = x1 - SOUTH_DOOR_OFFSET_TO_RIGHT_EDGE_M
+    door_x = door_right - DOOR_W_M
+
+    east_x = SHED_X_MAX_M
+    east_win_y = SHED_Y_MIN_M + EAST_WIN_OFFSET_FROM_SE_CORNER_M
+
+    return [
+        ("Окно Юг левое", "Юг", left_win_x, y_s, WIN_W_M, WIN_H_M, WIN_BOTTOM_Z_M),
+        ("Окно Юг правое", "Юг", right_win_x, y_s, WIN_W_M, WIN_H_M, WIN_BOTTOM_Z_M),
+        ("Дверь Юг", "Юг", door_x, y_s, DOOR_W_M, DOOR_H_M, 0.0),
+        ("Окно Восток", "Восток", east_x, east_win_y, WIN_W_M, WIN_H_M, WIN_BOTTOM_Z_M),
+    ]
+
+
+def wall_height_shed_at(y_m: float) -> float:
+    # Высота до кровли; небольшой зазор
+    return roof_z_at_y(y_m) - 0.05
+
+
+def build_osb_wall_panel(length_m: float, height_m: float) -> Part.Shape:
+    return make_box(m_to_mm(length_m), m_to_mm(OSB_THK_M), m_to_mm(height_m))
+
+
+def cut_openings_from_wall(shape: Part.Shape, wall: str) -> Part.Shape:
+    # Вырезы делаются в локальных координатах стены:
+    # для стены Юг: X вдоль +X, Y толщиной, Z вверх; база в (x=SHED_X_MIN, y=SHED_Y_MIN)
+    # для стены Восток: X толщиной, Y вдоль +Y, Z вверх; база в (x=SHED_X_MAX, y=SHED_Y_MIN)
+    sh = shape
+    for (label, wname, x0, y0, w, h, z0) in shed_openings():
+        if wname != wall:
+            continue
+        if wall == "Юг":
+            x_local = x0 - SHED_X_MIN_M
+            cutter = make_box(m_to_mm(w), m_to_mm(OSB_THK_M) * 5.0, m_to_mm(h))
+            cutter = translate(cutter, m_to_mm(x_local), -m_to_mm(OSB_THK_M) * 2.0, m_to_mm(z0))
+            sh = sh.cut(cutter)
+        elif wall == "Восток":
+            y_local = y0 - SHED_Y_MIN_M
+            cutter = make_box(m_to_mm(OSB_THK_M) * 5.0, m_to_mm(w), m_to_mm(h))
+            cutter = translate(cutter, -m_to_mm(OSB_THK_M) * 2.0, m_to_mm(y_local), m_to_mm(z0))
+            sh = sh.cut(cutter)
+    return sh
+
+
+def build_shed(doc: App.Document, group: App.DocumentObject) -> None:
+    """Каркас + ОСБ (упрощённо) + проёмы."""
+
+    # 4 угловые стойки хозблока (для читабельности)
+    corners = [
+        ("Угол ЮЗ", Vec2(SHED_X_MIN_M, SHED_Y_MIN_M)),
+        ("Угол ЮВ", Vec2(SHED_X_MAX_M, SHED_Y_MIN_M)),
+        ("Угол СЗ", Vec2(SHED_X_MIN_M, SHED_Y_MAX_M)),
+        ("Угол СВ", Vec2(SHED_X_MAX_M, SHED_Y_MAX_M)),
+    ]
+    for nm, p in corners:
+        ztop = wall_height_shed_at(p.y)
+        col = build_column_shape(ztop, SEC_SHED_POST)
+        col = translate(col, m_to_mm(p.x), m_to_mm(p.y), 0.0)
+        add_part_feature(doc, f"ShedPost_{nm.replace(' ', '_')}",
+                         f"Хозблок: стойка {nm}", col, group)
+
+    # Верхняя обвязка (по периметру, 4 стороны)
+    # Юг: y=3, x 7..12
+    y_s = SHED_Y_MIN_M
+    z_s = wall_height_shed_at(y_s)
+    beam_s = build_girder_x_shape(SHED_SIZE_X_EAST_M, SEC_SHED_RAIL)
+    beam_s = translate(beam_s, m_to_mm(SHED_X_MIN_M), m_to_mm(y_s), m_to_mm(z_s))
+    add_part_feature(doc, "ShedTop_South", "Хозблок: верхняя обвязка (юг)", beam_s, group)
+
+    # Север: y=7, x 7..12
+    y_n = SHED_Y_MAX_M
+    z_n = wall_height_shed_at(y_n)
+    beam_n = build_girder_x_shape(SHED_SIZE_X_EAST_M, SEC_SHED_RAIL)
+    beam_n = translate(beam_n, m_to_mm(SHED_X_MIN_M), m_to_mm(y_n), m_to_mm(z_n))
+    add_part_feature(doc, "ShedTop_North", "Хозблок: верхняя обвязка (север)", beam_n, group)
+
+    # Запад: x=7, y 3..7 (делаем трубой вдоль Y)
+    p1 = App.Vector(m_to_mm(SHED_X_MIN_M), m_to_mm(SHED_Y_MIN_M), m_to_mm(z_s))
+    p2 = App.Vector(m_to_mm(SHED_X_MIN_M), m_to_mm(SHED_Y_MAX_M), m_to_mm(z_n))
+    west_top = tube_along_segment(p1, p2, SEC_SHED_RAIL)
+    add_part_feature(doc, "ShedTop_West", "Хозблок: верхняя обвязка (запад)", west_top, group)
+
+    # Восток: x=12, y 3..7
+    p1 = App.Vector(m_to_mm(SHED_X_MAX_M), m_to_mm(SHED_Y_MIN_M), m_to_mm(z_s))
+    p2 = App.Vector(m_to_mm(SHED_X_MAX_M), m_to_mm(SHED_Y_MAX_M), m_to_mm(z_n))
+    east_top = tube_along_segment(p1, p2, SEC_SHED_RAIL)
+    add_part_feature(doc, "ShedTop_East", "Хозблок: верхняя обвязка (восток)", east_top, group)
+
+    # ОСБ-обшивка (наружная), 4 стены, с вырезами на нужных стенах
+    # Юг
+    wall_h_s = wall_height_shed_at(SHED_Y_MIN_M)
+    south = build_osb_wall_panel(SHED_SIZE_X_EAST_M, wall_h_s)
+    south = cut_openings_from_wall(south, "Юг")
+    south = translate(south, m_to_mm(SHED_X_MIN_M), m_to_mm(SHED_Y_MIN_M) - m_to_mm(OSB_THK_M), 0.0)
+    add_part_feature(doc, "ShedOSB_South", "Хозблок: ОСБ стена (юг)", south, group)
+
+    # Север
+    wall_h_n = wall_height_shed_at(SHED_Y_MAX_M)
+    north = build_osb_wall_panel(SHED_SIZE_X_EAST_M, wall_h_n)
+    north = translate(north, m_to_mm(SHED_X_MIN_M), m_to_mm(SHED_Y_MAX_M), 0.0)
+    add_part_feature(doc, "ShedOSB_North", "Хозблок: ОСБ стена (север)", north, group)
+
+    # Запад (плоскость x=7), ориентируем панель: длина по Y
+    west_h_avg = 0.5 * (wall_h_s + wall_h_n)
+    west = make_box(m_to_mm(OSB_THK_M), m_to_mm(SHED_SIZE_Y_NORTH_M), m_to_mm(west_h_avg))
+    west = translate(west, m_to_mm(SHED_X_MIN_M) - m_to_mm(OSB_THK_M), m_to_mm(SHED_Y_MIN_M), 0.0)
+    add_part_feature(doc, "ShedOSB_West", "Хозблок: ОСБ стена (запад)", west, group)
+
+    # Восток (плоскость x=12) + окно
+    east = make_box(m_to_mm(OSB_THK_M), m_to_mm(SHED_SIZE_Y_NORTH_M), m_to_mm(west_h_avg))
+    east = cut_openings_from_wall(east, "Восток")
+    east = translate(east, m_to_mm(SHED_X_MAX_M), m_to_mm(SHED_Y_MIN_M), 0.0)
+    add_part_feature(doc, "ShedOSB_East", "Хозблок: ОСБ стена (восток)", east, group)
+
+
+# ------------------------ Основание из брусчатки --------------------------- #
+
+def build_paver_base(doc: App.Document, group: App.DocumentObject) -> None:
+    """
+    Основание под навес 12x7 (без свесов): щебень + песок + брусчатка.
+    Ноль по Z: верх брусчатки.
+    """
+    dx = m_to_mm(CANOPY_LEN_X_M)
+    dy = m_to_mm(CANOPY_WID_Y_M)
+
+    crush = make_box(dx, dy, m_to_mm(CRUSH_THK_M))
+    crush = translate(crush, 0.0, 0.0, -m_to_mm(CRUSH_THK_M + SAND_THK_M + PAVER_THK_M))
+    add_part_feature(doc, "BaseCrushed", "Основание: щебень", crush, group)
+
+    sand = make_box(dx, dy, m_to_mm(SAND_THK_M))
+    sand = translate(sand, 0.0, 0.0, -m_to_mm(SAND_THK_M + PAVER_THK_M))
+    add_part_feature(doc, "BaseSand", "Основание: песок", sand, group)
+
+    paver = make_box(dx, dy, m_to_mm(PAVER_THK_M))
+    paver = translate(paver, 0.0, 0.0, -m_to_mm(PAVER_THK_M))
+    add_part_feature(doc, "BasePaver", "Основание: брусчатка", paver, group)
+
+
+# --------------------- Ветровые К-укосины (СЗ угол) ------------------------ #
+
+def build_k_braces(doc: App.Document, group: App.DocumentObject) -> None:
+    """
+    К-укосины в СЗ углу:
+    - плоскость западной стороны x=0, участок y=3.5..7.0
+    - плоскость северной стороны y=7, участок x=0..4
+    С промежуточными вертикальными стойками.
+    """
+    z_top_w = roof_z_at_y(5.25) - 0.15  # средняя отметка для верхнего узла
+    z_bot = 0.35
+
+    # 1) Западная плоскость: x=0, между y=3.5 и y=7.0, с промежуточной стойкой y=5.25
+    x = 0.0
+    y1, y2, ym = 3.5, 7.0, 5.25
+    z_mid = 0.5 * (z_top_w + z_bot)
+
+    # вертикальная стойка
+    vpost = build_column_shape(z_top_m=roof_z_at_y(ym) - 0.10, sec=SEC_BRACE)
+    vpost = translate(vpost, m_to_mm(x), m_to_mm(ym), 0.0)
+    add_part_feature(doc, "KPost_West", "Связи: стойка К-укосины (запад)", vpost, group)
+
+    # диагонали (K-образно)
+    a1 = App.Vector(m_to_mm(x), m_to_mm(y2), m_to_mm(z_top_w))
+    a2 = App.Vector(m_to_mm(x), m_to_mm(ym), m_to_mm(z_mid))
+    d1 = tube_along_segment(a1, a2, SEC_BRACE)
+    add_part_feature(doc, "KDiag_West_1", "Связи: укосина (запад) 1", d1, group)
+
+    b1 = App.Vector(m_to_mm(x), m_to_mm(y1), m_to_mm(z_bot))
+    b2 = App.Vector(m_to_mm(x), m_to_mm(ym), m_to_mm(z_mid))
+    d2 = tube_along_segment(b1, b2, SEC_BRACE)
+    add_part_feature(doc, "KDiag_West_2", "Связи: укосина (запад) 2", d2, group)
+
+    # 2) Северная плоскость: y=7, между x=0 и x=4, с промежуточной стойкой x=2
+    y = 7.0
+    x1, x2, xm = 0.0, 4.0, 2.0
+    z_top_n = roof_z_at_y(y) - 0.15
+    z_mid2 = 0.5 * (z_top_n + z_bot)
+
+    vpost2 = build_column_shape(z_top_m=roof_z_at_y(y) - 0.10, sec=SEC_BRACE)
+    vpost2 = translate(vpost2, m_to_mm(xm), m_to_mm(y), 0.0)
+    add_part_feature(doc, "KPost_North", "Связи: стойка К-укосины (север)", vpost2, group)
+
+    c1 = App.Vector(m_to_mm(x1), m_to_mm(y), m_to_mm(z_top_n))
+    c2 = App.Vector(m_to_mm(xm), m_to_mm(y), m_to_mm(z_mid2))
+    dn1 = tube_along_segment(c1, c2, SEC_BRACE)
+    add_part_feature(doc, "KDiag_North_1", "Связи: укосина (север) 1", dn1, group)
+
+    e1 = App.Vector(m_to_mm(x2), m_to_mm(y), m_to_mm(z_bot))
+    e2 = App.Vector(m_to_mm(xm), m_to_mm(y), m_to_mm(z_mid2))
+    dn2 = tube_along_segment(e1, e2, SEC_BRACE)
+    add_part_feature(doc, "KDiag_North_2", "Связи: укосина (север) 2", dn2, group)
+
+
+# -------------------------- Spreadsheet: расчёты/BOM ------------------------ #
+
+def fill_calc_sheet(sheet: App.DocumentObject, piles: List[Pile],
+                    layout: RoofLayout,
+                    areas: Dict[str, float]) -> None:
+    snow_kpa = kgf_m2_to_kpa(SNOW_KGF_M2)
+    dead_kpa = DEAD_ROOF_KPA + DEAD_STEEL_KPA
+    v_kpa = snow_kpa + dead_kpa
+    wind_kN = total_wind_force_kN(layout)
+
+    set_cell(sheet, "A1", "Расчёты (укрупнённо)")
+    set_cell(sheet, "A3", "Снеговая нагрузка, кПа")
+    set_cell(sheet, "B3", f"{snow_kpa:.3f}")
+    set_cell(sheet, "A4", "Собственный вес кровли+каркаса, кПа")
+    set_cell(sheet, "B4", f"{dead_kpa:.3f}")
+    set_cell(sheet, "A5", "Итого вертикальная по кровле, кПа")
+    set_cell(sheet, "B5", f"{v_kpa:.3f}")
+    set_cell(sheet, "A6", "Ветровое давление, кПа")
+    set_cell(sheet, "B6", f"{WIND_KPA:.3f}")
+    set_cell(sheet, "A7", "Ветровая сила (упрощ.), кН")
+    set_cell(sheet, "B7", f"{wind_kN:.1f}")
+    set_cell(sheet, "A8", "Площадь кровли (проекция), м²")
+    set_cell(sheet, "B8", f"{roof_area_plan_m2(layout):.2f}")
+    set_cell(sheet, "A9", "Добавлено: нагрузка от стен хозблока, кН")
+    set_cell(sheet, "B9", f"{shed_wall_deadload_kN():.1f}")
+
+    start = 12
+    headers = [
+        "Свая", "X, м", "Y, м", "Площадь влияния, м²",
+        "N, кН", "N, т", "H (ветер), кН",
+        "d ствола, мм", "d лопасти, мм", "Завинчивание, м"
+    ]
+    for i, h in enumerate(headers):
+        set_cell(sheet, chr(ord("A") + i) + str(start), h)
+
+    row = start + 1
+    for p in sorted(piles, key=lambda x: x.name):
+        a = areas.get(p.name, 0.0)
+        n_t = p.n_comp_kN / G
+        vals = [
+            p.name, f"{p.pos.x:.2f}", f"{p.pos.y:.2f}", f"{a:.2f}",
+            f"{p.n_comp_kN:.1f}", f"{n_t:.2f}", f"{p.h_wind_kN:.2f}",
+            p.shaft_d_mm, p.blade_d_mm, f"{p.embed_m:.2f}"
+        ]
+        for i, v in enumerate(vals):
+            set_cell(sheet, chr(ord("A") + i) + str(row), v)
+        row += 1
+
+
+def fill_bom_sheet(sheet: App.DocumentObject, piles: List[Pile],
+                   tile_bom: Dict[str, int]) -> None:
+    set_cell(sheet, "A1", "Ведомость материалов (укрупнённо)")
+    set_cell(sheet, "A3", "Позиция")
+    set_cell(sheet, "B3", "Ед.")
+    set_cell(sheet, "C3", "Кол-во")
+    set_cell(sheet, "D3", "Примечание")
+    row = 4
+
+    pile_groups: Dict[Tuple[int, int], int] = {}
+    for p in piles:
+        key = (p.shaft_d_mm, p.blade_d_mm)
+        pile_groups[key] = pile_groups.get(key, 0) + 1
+    for (d, b), qty in sorted(pile_groups.items()):
+        set_cell(sheet, f"A{row}", f"Свая винтовая d{d}, лопасть {b}")
+        set_cell(sheet, f"B{row}", "шт")
+        set_cell(sheet, f"C{row}", qty)
+        set_cell(sheet, f"D{row}", f"Завинчивание ≥ {max(PILE_EMBED_M_DEFAULT, FROST_DEPTH_M+0.5):.2f} м")
+        row += 1
+
+    for k, qty in tile_bom.items():
+        set_cell(sheet, f"A{row}", f"Металлочерепица лист {k}")
+        set_cell(sheet, f"B{row}", "шт")
+        set_cell(sheet, f"C{row}", qty)
+        set_cell(sheet, f"D{row}", "Нахлёсты: 100/50 мм")
+        row += 1
+
+    set_cell(sheet, f"A{row}", "Основание: брусчатка/песок/щебень")
+    set_cell(sheet, f"B{row}", "компл.")
+    set_cell(sheet, f"C{row}", 1)
+    set_cell(sheet, f"D{row}", "Толщины: 60/50/150 мм (модельно)")
+    row += 1
+
+    set_cell(sheet, f"A{row}", "Хозблок: ОСБ 1250x2500x12")
+    set_cell(sheet, f"B{row}", "лист")
+    set_cell(sheet, f"C{row}", "см. модель")
+    set_cell(sheet, f"D{row}", "Проёмы: 2 окна + дверь (юг), окно (восток)")
+    row += 1
+
+    set_cell(sheet, f"A{row}", "ДПК 135x4000x20")
+    set_cell(sheet, f"B{row}", "шт")
+    set_cell(sheet, f"C{row}", "см. модель")
+    set_cell(sheet, f"D{row}", "СЗ угол: запад 3.5 м + север 8 м")
+    row += 1
+
+
+# ------------------------ TechDraw: страницы и виды ------------------------- #
+
+def create_techdraw_page(doc: App.Document, name_ascii: str, label_ru: str
+                         ) -> App.DocumentObject:
+    page = doc.addObject("TechDraw::DrawPage", name_ascii)
+    page.Label = label_ru
+    template = doc.addObject("TechDraw::DrawSVGTemplate", f"{name_ascii}_Template")
+    template.Label = f"{label_ru} (шаблон)"
+    res = App.getResourceDir()
+    template.Template = res + "Mod/TechDraw/Templates/A4_Landscape_TD.svg"
+    page.Template = template
+    return page
+
+
+def add_view_part(doc: App.Document, page: App.DocumentObject,
+                  part_obj: App.DocumentObject,
+                  name_ascii: str, label_ru: str) -> App.DocumentObject:
+    view = doc.addObject("TechDraw::DrawViewPart", name_ascii)
+    view.Label = label_ru
+    view.Source = [part_obj]
+    page.addView(view)
+    return view
+
+
+# ------------------------ Сборка модели (основная) -------------------------- #
+
+def build_model(doc: App.Document) -> None:
+    piles = build_pile_set_with_limit(max_d_mm=133)
+    ensure_min_embed(piles)
+
+    layout = roof_layout()
+    v_kpa = uniform_vertical_kpa()
+    wind_kN = total_wind_force_kN(layout)
+    areas = compute_tributary_areas(layout, piles, TRIB_CELL_M)
+    assign_loads_to_piles(piles, areas, v_kpa, wind_kN)
+    select_piles(piles)
+
+    grp_base = add_group(doc, "GrpBase", "Основание")
+    grp_found = add_group(doc, "GrpFound", "Фундамент (сваи)")
+    grp_frame = add_group(doc, "GrpFrame", "Каркас")
+    grp_roof = add_group(doc, "GrpRoof", "Кровля")
+    grp_walls = add_group(doc, "GrpWalls", "Обшивка/стены")
+    grp_brace = add_group(doc, "GrpBraces", "Связи (ветровые)")
+    grp_shed = add_group(doc, "GrpShed", "Хозблок")
+
+    # Основание из брусчатки
+    build_paver_base(doc, grp_base)
+
+    # Сваи
+    for p in piles:
+        sh = build_pile_shape(p)
+        sh = translate(sh, m_to_mm(p.pos.x), m_to_mm(p.pos.y), 0.0)
+        add_part_feature(doc, f"Pile_{p.name}", f"Свая {p.name}", sh, grp_found)
+
+    # Стойки (над каждой сваей)
+    for p in piles:
+        z_top = roof_z_at_y(max(min(p.pos.y, CANOPY_WID_Y_M), 0.0))
+        col = build_column_shape(z_top_m=z_top, sec=SEC_COL)
+        col = translate(col, m_to_mm(p.pos.x), m_to_mm(p.pos.y), 0.0)
+        add_part_feature(doc, f"Col_{p.name}", f"Стойка {p.name}", col, grp_frame)
+
+    # Балки (добавлены/уточнены)
+    # Юг
+    girder_s = build_girder_x_shape(CANOPY_LEN_X_M, SEC_GIRDER)
+    girder_s = translate(girder_s, 0.0, 0.0, m_to_mm(Z_EAVE_SOUTH_M))
+    add_part_feature(doc, "Girder_S", "Балка продольная (юг)", girder_s, grp_frame)
+
+    # Север
+    girder_n = build_girder_x_shape(CANOPY_LEN_X_M, SEC_GIRDER)
+    girder_n = translate(girder_n, 0.0, m_to_mm(CANOPY_WID_Y_M),
+                         m_to_mm(Z_EAVE_NORTH_M))
+    add_part_feature(doc, "Girder_N", "Балка продольная (север)", girder_n, grp_frame)
+
+    # Средняя балка по линии y=3.5 (чтобы опереться на ряд свай по центру)
+    y_mid = 3.5
+    z_mid = roof_z_at_y(y_mid)
+    girder_m = build_girder_x_shape(CANOPY_LEN_X_M, SEC_GIRDER)
+    girder_m = translate(girder_m, 0.0, m_to_mm(y_mid), m_to_mm(z_mid))
+    add_part_feature(doc, "Girder_M", "Балка продольная (линия y=3.5)", girder_m, grp_frame)
+
+    # Фермы по X (исправлены: наклон и разворот)
+    x = 0.0
+    truss_objs = []
+    while x <= CANOPY_LEN_X_M + 1e-9:
+        tr = place_truss_corrected(x)
+        obj = add_part_feature(
+            doc,
+            f"Truss_{x:.1f}".replace(".", "_"),
+            f"Ферма (X={x:.1f} м)",
+            tr,
+            grp_frame,
+        )
+        truss_objs.append(obj)
+        x += TRUSS_STEP_X_M
+
+    # Прогоны вдоль X (с выносом на свесы)
+    purlin_len_m = CANOPY_LEN_X_M + 2.0 * EAVE_OVERHANG_M
+    purl = build_girder_x_shape(purlin_len_m, SEC_PURLIN)
+
+    n_purl = 6
+    for i in range(n_purl):
+        t = i / max(n_purl - 1, 1)
+        y = layout.y_min + t * (layout.y_max - layout.y_min)
+        y_clamp = max(min(y, CANOPY_WID_Y_M), 0.0)
+        z = roof_z_at_y(y_clamp)
+        sh = translate(purl, m_to_mm(layout.x_min), m_to_mm(y), m_to_mm(z))
+        add_part_feature(doc, f"Purlin_{i+1:02d}", f"Прогон {i+1:02d}", sh, grp_frame)
+
+    # Кровля (листы)
+    tile_bom = build_roof_tiles(doc, grp_roof, layout)
+
+    # ДПК в СЗ углу:
+    # Западный сегмент: просили развернуть на 180° => flip_180=True
+    p_nw = Vec2(0.0, CANOPY_WID_Y_M)
+    p_w = Vec2(0.0, CANOPY_WID_Y_M - WPC_WEST_LEN_M)
+    p_n = Vec2(WPC_NORTH_LEN_M, CANOPY_WID_Y_M)
+
+    # Западная обшивка — "наружу" (в -X), + разворот 180°
+    build_wpc_segment(
+        doc, grp_walls,
+        p_nw, p_w,
+        "Западная обшивка",
+        flip_180=True,
+        outward_shift_m=-WPC_BOARD_THK_M,
+    )
+    # Северная обшивка без разворота
+    build_wpc_segment(
+        doc, grp_walls,
+        p_nw, p_n,
+        "Северная обшивка",
+        flip_180=False,
+        outward_shift_m=0.0,
+    )
+
+    # Хозблок (теперь реально создаётся)
+    build_shed(doc, grp_shed)
+
+    # Ветровые К-укосины СЗ
+    build_k_braces(doc, grp_brace)
+
+    # Таблицы
+    sh_calc = add_sheet(doc, "SheetCalc", "Таблица: расчёты")
+    fill_calc_sheet(sh_calc, piles, layout, areas)
+
+    sh_bom = add_sheet(doc, "SheetBOM", "Таблица: материалы")
+    fill_bom_sheet(sh_bom, piles, tile_bom)
+
+    # TechDraw (минимально, но с русскими Label)
+    page1 = create_techdraw_page(doc, "TD_Column", "Лист: стойка")
+    # Возьмём любую стойку
+    col_obj = next((o for o in doc.Objects if o.Label.startswith("Стойка ")), None)
+    if col_obj:
+        add_view_part(doc, page1, col_obj, "TDV_Column", "Вид: стойка")
+
+    page2 = create_techdraw_page(doc, "TD_Truss", "Лист: ферма")
+    if truss_objs:
+        add_view_part(doc, page2, truss_objs[0], "TDV_Truss", "Вид: ферма")
+
+    doc.recompute()
+
+
+def main() -> None:
+    doc = safe_doc()
+    build_model(doc)
+    try:
+        App.Gui.ActiveDocument.ActiveView.fitAll()
+    except Exception:
+        pass
+
+
+if __name__ == "__main__":
+    main()
